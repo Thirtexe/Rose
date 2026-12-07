@@ -426,4 +426,4 @@ The engine is a line-by-line interpreter built on regular expressions.
 
 ## License
 
-Not chosen yet. Add a `LICENSE` file and update this section.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
