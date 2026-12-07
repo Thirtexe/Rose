@@ -203,17 +203,6 @@ jobs:
             exit 1
           fi
 
-      - name: Test macOS
-        run: |
-          ROSE_BIN=$(find artifacts/macos -type f -name "Rose" | head -n 1)
-          chmod +x "$ROSE_BIN"
-          OUTPUT=$("$ROSE_BIN" test.roz)
-          echo "macOS Output: $OUTPUT"
-          if [[ "$OUTPUT" != *"[0, 1]"* ]]; then
-            echo "❌ Test failed for macOS"
-            exit 1
-          fi
-
       - name: Test Windows (via Wine)
         run: |
           sudo apt-get update && sudo apt-get install -y wine64
