@@ -153,6 +153,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       
+      # دانلود فایل‌ها بدون تعیین مسیر دقیق (بذار خودش با اسم آرتیفکت دانلود کنه)
       - uses: actions/download-artifact@v4
         with: { name: rose-linux-x64, path: artifacts/linux-x64 }
       - uses: actions/download-artifact@v4
@@ -173,8 +174,10 @@ jobs:
 
       - name: Test Linux x64
         run: |
-          chmod +x artifacts/linux-x64/Rose
-          OUTPUT=$(./artifacts/linux-x64/Rose test.roz)
+          # پیدا کردن فایل Rose در هر مسیری که هست
+          ROSE_BIN=$(find artifacts/linux-x64 -type f -name "Rose" | head -n 1)
+          chmod +x "$ROSE_BIN"
+          OUTPUT=$("$ROSE_BIN" test.roz)
           echo "Linux x64 Output: $OUTPUT"
           if [[ "$OUTPUT" != *"[0, 1]"* ]]; then
             echo "❌ Test failed for Linux x64"
@@ -184,8 +187,9 @@ jobs:
       - name: Test Linux ARM64
         run: |
           sudo apt-get update && sudo apt-get install -y qemu-user-static
-          chmod +x artifacts/linux-arm64/Rose
-          OUTPUT=$(qemu-aarch64-static ./artifacts/linux-arm64/Rose test.roz)
+          ROSE_BIN=$(find artifacts/linux-arm64 -type f -name "Rose" | head -n 1)
+          chmod +x "$ROSE_BIN"
+          OUTPUT=$(qemu-aarch64-static "$ROSE_BIN" test.roz)
           echo "Linux ARM64 Output: $OUTPUT"
           if [[ "$OUTPUT" != *"[0, 1]"* ]]; then
             echo "❌ Test failed for Linux ARM64"
@@ -194,8 +198,9 @@ jobs:
 
       - name: Test macOS
         run: |
-          chmod +x artifacts/macos/Rose
-          OUTPUT=$(./artifacts/macos/Rose test.roz)
+          ROSE_BIN=$(find artifacts/macos -type f -name "Rose" | head -n 1)
+          chmod +x "$ROSE_BIN"
+          OUTPUT=$("$ROSE_BIN" test.roz)
           echo "macOS Output: $OUTPUT"
           if [[ "$OUTPUT" != *"[0, 1]"* ]]; then
             echo "❌ Test failed for macOS"
@@ -205,8 +210,9 @@ jobs:
       - name: Test Windows (via Wine)
         run: |
           sudo apt-get update && sudo apt-get install -y wine64
-          chmod +x artifacts/windows/Rose.exe
-          OUTPUT=$(wine artifacts/windows/Rose.exe test.roz)
+          ROSE_EXE=$(find artifacts/windows -type f -name "Rose.exe" | head -n 1)
+          chmod +x "$ROSE_EXE"
+          OUTPUT=$(wine "$ROSE_EXE" test.roz)
           echo "Windows Output: $OUTPUT"
           if [[ "$OUTPUT" != *"[0, 1]"* ]]; then
             echo "❌ Test failed for Windows"
