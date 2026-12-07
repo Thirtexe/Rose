@@ -21,6 +21,6 @@ depends = "$auto"
 section = "utility"
 priority = "optional"
 assets = [
-  ["target/release/rose", "usr/bin/", "755"],
+  ["target/release/Rose", "usr/bin/", "755"],
   ["README.md", "usr/share/doc/rose/README", "644"],
 ]
