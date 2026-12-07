@@ -240,14 +240,14 @@ impl Engine {
         Ok(())
     }
     fn check(&mut self, line: &str) -> Result<(), String> {
-    let line = line.to_lowercase().trim().to_string();
-    if line.starts_with("gat ") {
-        self.create_gat(&line)
-    } else if line.starts_with("va ") {
-        self.create_va(&line)
-    } else {
-        self.eval_arg(&line).map(|_| ())
-    }
+        let line = line.to_lowercase().trim().to_string();
+        if line.starts_with("gat ") {
+            self.create_gat(&line)
+        } else if line.starts_with("va ") {
+            self.create_va(&line)
+        } else {
+            self.eval_arg(&line).map(|_| ())
+        }
     }
     fn get_data(&self) -> &Self {
         self
