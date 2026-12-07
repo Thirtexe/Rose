@@ -3,8 +3,8 @@ name: Release Rose Engine
 on:
   push:
     tags:
-      - 'v*' # وقتی تگی مثل v0.1.0 رو پوش کردی، این فعال میشه
-
+      - 'v0.1.0' # وقتی تگی مثل v0.1.0 رو پوش کردی، این فعال میشه
+  workflow_dispatch: 
 permissions:
   contents: write
 
