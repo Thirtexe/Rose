@@ -3,7 +3,7 @@ name = "Rose"
 version = "0.1.0"
 edition = "2024"
 authors = ["Th!rtexe <Thirtexe@gmail.com>"]
-description = "A fast logic gate engine"
+description = "A blazing-fast, line-by-line logic-gates interpreter and engine written in Rust. Features custom gates, variables, and JSON output."
 license = "MIT"
 
 [dependencies]
