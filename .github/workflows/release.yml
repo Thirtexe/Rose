@@ -186,10 +186,14 @@ jobs:
 
       - name: Test Linux ARM64
         run: |
-          sudo apt-get update && sudo apt-get install -y qemu-user-static
+          # نصب پکیج جدید به جای قدیمی
+          sudo apt-get update && sudo apt-get install -y qemu-user-binfmt
+          
           ROSE_BIN=$(find artifacts/linux-arm64 -type f -name "Rose" | head -n 1)
           chmod +x "$ROSE_BIN"
-          OUTPUT=$(qemu-aarch64-static "$ROSE_BIN" test.roz)
+          
+          # حالا به جای qemu-aarch64-static، از qemu-aarch64 استفاده می‌کنیم
+          OUTPUT=$(qemu-aarch64 "$ROSE_BIN" test.roz)
           echo "Linux ARM64 Output: $OUTPUT"
           if [[ "$OUTPUT" != *"[0, 1]"* ]]; then
             echo "❌ Test failed for Linux ARM64"
