@@ -34,3 +34,7 @@ assets = [
   { source = "target/release/Rose", dest = "/usr/bin/Rose", mode = "755" },
   { source = "README.md", dest = "/usr/share/doc/Rose/README", mode = "644" },
 ]
+
+[package.metadata.appimage]
+name = "Rose"
+icon = "icon.png"
