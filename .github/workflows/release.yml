@@ -1,0 +1,116 @@
+name: Release Rose Engine
+
+on:
+  push:
+    tags:
+      - 'v*' # وقتی تگی مثل v0.1.0 رو پوش کردی، این فعال میشه
+
+permissions:
+  contents: write
+
+jobs:
+  # ۱. بیلد برای ویندوز (فایل exe)
+  build-windows:
+    name: Build Windows Binary
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      # حالا فایل‌ها توی روت هستن، نیازی به مسیر Rose/ نیست
+      - name: Build Release
+        run: cargo build --release
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rose-windows
+          path: target/release/rose.exe
+
+  # ۲. بیلد برای لینوکس (فایل خام، deb، rpm، AppImage)
+  build-linux:
+    name: Build Linux Packages
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install System Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            curl \
+            file \
+            libfuse2 \
+            librsvg2-dev \
+            libssl-dev \
+            patchelf \
+            rpm \
+            wget
+
+      - name: Install Cargo Tools
+        run: |
+          cargo install cargo-deb
+          cargo install cargo-generate-rpm
+          cargo install cargo-appimage
+
+      - name: Build Release
+        run: cargo build --release
+
+      - name: Build Linux Packages
+        run: |
+          cargo deb
+          cargo generate-rpm
+          cargo appimage
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rose-linux
+          path: |
+            target/release/rose
+            target/debian/*.deb
+            target/generate-rpm/*.rpm
+            target/appimage/*.AppImage
+
+  # ۳. ساخت ریلیز نهایی و آپلود فایل‌ها
+  create-release:
+    name: Create GitHub Release
+    needs: [build-windows, build-linux]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Windows Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: rose-windows
+
+      - name: Download Linux Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: rose-linux
+
+      # تغییر نام فایل‌ها به فرمتی که خواستی
+      - name: Rename files
+        run: |
+          VERSION=${{ github.ref_name }}
+          mv rose.exe "Rose-${VERSION}-win.exe"
+          mv rose "Rose-${VERSION}-linux"
+          for f in *.deb; do mv "$f" "Rose-${VERSION}-linux.deb"; done
+          for f in *.rpm; do mv "$f" "Rose-${VERSION}-linux.rpm"; done
+          for f in *.AppImage; do mv "$f" "Rose-${VERSION}-linux.AppImage"; done
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            Rose-*
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
