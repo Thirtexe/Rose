@@ -11,3 +11,16 @@ serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 clap = { version = "4.5", features = ["derive"] }
 regex = "1"
+
+[package.metadata.deb]
+maintainer = "Th!rtexe <Thirtexe@gmail.com>"
+copyright = "2026, Th!rtexe"
+license-file = ["LICENSE", "4"]
+extended-description = "A fast logic-gate engine"
+depends = "$auto"
+section = "utility"
+priority = "optional"
+assest = [
+  ["target/release/rose", "usr/bin/", "755"],
+  ["README.md", "usr/share/doc/rose/README", "644"],
+]
