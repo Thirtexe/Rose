@@ -20,7 +20,7 @@ extended-description = "A fast logic-gate engine"
 depends = "$auto"
 section = "utility"
 priority = "optional"
-assest = [
+assets = [
   ["target/release/rose", "usr/bin/", "755"],
   ["README.md", "usr/share/doc/rose/README", "644"],
 ]
