@@ -3,58 +3,54 @@ name: Release Rose Engine
 on:
   push:
     tags:
-      - 'v0.1.0' # وقتی تگی مثل v0.1.0 رو پوش کردی، این فعال میشه
-  workflow_dispatch: 
+      - 'v*'
+  workflow_dispatch:
+
 permissions:
   contents: write
 
 jobs:
-  # ۱. بیلد برای ویندوز (فایل exe)
+  test-engine:
+    name: Test Engine
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --release
+
   build-windows:
-    name: Build Windows Binary
+    name: Build Windows
+    needs: test-engine
     runs-on: windows-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-
-      # حالا فایل‌ها توی روت هستن، نیازی به مسیر Rose/ نیست
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
       - name: Build Release
         run: cargo build --release
-
-      - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+      - name: Create Portable ZIP
+        run: |
+          mkdir portable
+          copy target\release\Rose.exe portable\
+          copy README.md portable\
+          Compress-Archive -Path portable\* -DestinationPath Rose-portable-windows-x64.zip
+      - uses: actions/upload-artifact@v4
         with:
-          name: rose-windows
-          path: target/release/Rose.exe
+          name: rose-windows-x64
+          path: |
+            target/release/Rose.exe
+            Rose-portable-windows-x64.zip
 
-  # ۲. بیلد برای لینوکس (فایل خام، deb، rpm، AppImage)
   build-linux:
-    name: Build Linux Packages
+    name: Build Linux x86_64
+    needs: test-engine
     runs-on: ubuntu-22.04
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
       - name: Install System Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y \
-            build-essential \
-            curl \
-            file \
-            libfuse2 \
-            librsvg2-dev \
-            libssl-dev \
-            patchelf \
-            rpm \
-            wget
-
+          sudo apt-get install -y libfuse2 librsvg2-dev patchelf rpm wget
       - name: Install Cargo Tools
         run: |
           cargo install cargo-deb
@@ -62,57 +58,203 @@ jobs:
           cargo install cargo-appimage
           sudo wget -O /usr/local/bin/appimagetool https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage
           sudo chmod +x /usr/local/bin/appimagetool
-
       - name: Build Release
         run: cargo build --release
-
       - name: Build Linux Packages
         run: |
           cargo deb
           cargo generate-rpm
           cargo appimage
-
-      - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+      - name: Create Portable Tarball
+        run: |
+          mkdir -p portable
+          cp target/release/Rose portable/
+          cp README.md portable/
+          tar -czvf Rose-portable-linux-x64.tar.gz -C portable .
+      - uses: actions/upload-artifact@v4
         with:
-          name: rose-linux
+          name: rose-linux-x64
           path: |
-            target/release/rose
+            target/release/Rose
             target/debian/*.deb
             target/generate-rpm/*.rpm
             target/appimage/*.AppImage
+            Rose-portable-linux-x64.tar.gz
 
-  # ۳. ساخت ریلیز نهایی و آپلود فایل‌ها
-  create-release:
-    name: Create GitHub Release
-    needs: [build-windows, build-linux]
+  build-linux-arm:
+    name: Build Linux ARM64
+    needs: test-engine
     runs-on: ubuntu-latest
     steps:
-      - name: Download Windows Artifact
-        uses: actions/download-artifact@v4
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
         with:
-          name: rose-windows
-
-      - name: Download Linux Artifact
-        uses: actions/download-artifact@v4
+          targets: aarch64-unknown-linux-gnu
+      - name: Install Cross Compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-aarch64-linux-gnu g++-aarch64-linux-gnu
+      - name: Build Release
+        run: cargo build --release --target aarch64-unknown-linux-gnu
+      - name: Create Portable Tarball
+        run: |
+          mkdir -p portable
+          cp target/aarch64-unknown-linux-gnu/release/Rose portable/
+          cp README.md portable/
+          tar -czvf Rose-portable-linux-arm64.tar.gz -C portable .
+      - uses: actions/upload-artifact@v4
         with:
-          name: rose-linux
+          name: rose-linux-arm64
+          path: |
+            target/aarch64-unknown-linux-gnu/release/Rose
+            Rose-portable-linux-arm64.tar.gz
 
-      # تغییر نام فایل‌ها به فرمتی که خواستی
-      - name: Rename files
+  build-macos:
+    name: Build macOS
+    needs: test-engine
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build Release
+        run: cargo build --release
+      - name: Create Portable Tarball
+        run: |
+          mkdir -p portable
+          cp target/release/Rose portable/
+          cp README.md portable/
+          tar -czvf Rose-portable-macos-arm64.tar.gz -C portable .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rose-macos
+          path: |
+            target/release/Rose
+            Rose-portable-macos-arm64.tar.gz
+
+  build-wasm:
+    name: Build WebAssembly
+    needs: test-engine
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install wasm-pack
+        run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
+      - name: Build Wasm
+        working-directory: ./wasm # 👈 مسیر اصلاح شد
+        run: wasm-pack build --target web
+      - name: Create Wasm Tarball
+        run: tar -czvf Rose-wasm.tar.gz -C wasm/pkg . # 👈 مسیر اصلاح شد
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rose-wasm
+          path: Rose-wasm.tar.gz
+
+  verify-builds:
+    name: Verify All Builds
+    needs: [build-windows, build-linux, build-linux-arm, build-macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - uses: actions/download-artifact@v4
+        with: { name: rose-linux-x64, path: artifacts/linux-x64 }
+      - uses: actions/download-artifact@v4
+        with: { name: rose-linux-arm64, path: artifacts/linux-arm64 }
+      - uses: actions/download-artifact@v4
+        with: { name: rose-macos, path: artifacts/macos }
+      - uses: actions/download-artifact@v4
+        with: { name: rose-windows-x64, path: artifacts/windows }
+
+      - name: Create Test File
+        run: |
+          echo 'gat half_sum(a, b): xor(a, b)' > test.roz
+          echo 'gat half_carry(a, b): and(a, b)' >> test.roz
+          echo 'va x: 1' >> test.roz
+          echo 'va y: 1' >> test.roz
+          echo 'log(half_sum(x, y))' >> test.roz
+          echo 'log(half_carry(x, y))' >> test.roz
+
+      - name: Test Linux x64
+        run: |
+          chmod +x artifacts/linux-x64/Rose
+          OUTPUT=$(./artifacts/linux-x64/Rose test.roz)
+          echo "Linux x64 Output: $OUTPUT"
+          if [[ "$OUTPUT" != *"[0, 1]"* ]]; then
+            echo "❌ Test failed for Linux x64"
+            exit 1
+          fi
+
+      - name: Test Linux ARM64
+        run: |
+          sudo apt-get update && sudo apt-get install -y qemu-user-static
+          chmod +x artifacts/linux-arm64/Rose
+          OUTPUT=$(qemu-aarch64-static ./artifacts/linux-arm64/Rose test.roz)
+          echo "Linux ARM64 Output: $OUTPUT"
+          if [[ "$OUTPUT" != *"[0, 1]"* ]]; then
+            echo "❌ Test failed for Linux ARM64"
+            exit 1
+          fi
+
+      - name: Test macOS
+        run: |
+          chmod +x artifacts/macos/Rose
+          OUTPUT=$(./artifacts/macos/Rose test.roz)
+          echo "macOS Output: $OUTPUT"
+          if [[ "$OUTPUT" != *"[0, 1]"* ]]; then
+            echo "❌ Test failed for macOS"
+            exit 1
+          fi
+
+      - name: Test Windows (via Wine)
+        run: |
+          sudo apt-get update && sudo apt-get install -y wine64
+          chmod +x artifacts/windows/Rose.exe
+          OUTPUT=$(wine artifacts/windows/Rose.exe test.roz)
+          echo "Windows Output: $OUTPUT"
+          if [[ "$OUTPUT" != *"[0, 1]"* ]]; then
+            echo "❌ Test failed for Windows"
+            exit 1
+          fi
+
+  create-release:
+    name: Create GitHub Release
+    needs: [verify-builds, build-wasm]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: artifacts }
+
+      - name: Rename and Prepare Files
         run: |
           VERSION=${{ github.ref_name }}
-          mv Rose.exe "Rose-${VERSION}-win.exe"
-          mv Rose "Rose-${VERSION}-linux"
-          for f in *.deb; do mv "$f" "Rose-${VERSION}-linux.deb"; done
-          for f in *.rpm; do mv "$f" "Rose-${VERSION}-linux.rpm"; done
-          for f in *.AppImage; do mv "$f" "Rose-${VERSION}-linux.AppImage"; done
+          cd artifacts
+          
+          mv linux-x64/Rose "Rose-${VERSION}-linux-x64"
+          mv linux-x64/*.deb "Rose-${VERSION}-linux-x64.deb"
+          mv linux-x64/*.rpm "Rose-${VERSION}-linux-x64.rpm"
+          mv linux-x64/*.AppImage "Rose-${VERSION}-linux-x64.AppImage"
+          mv linux-x64/*.tar.gz "Rose-${VERSION}-linux-x64.tar.gz"
+          
+          mv linux-arm64/Rose "Rose-${VERSION}-linux-arm64"
+          mv linux-arm64/*.tar.gz "Rose-${VERSION}-linux-arm64.tar.gz"
+          
+          mv macos/Rose "Rose-${VERSION}-macos"
+          mv macos/*.tar.gz "Rose-${VERSION}-macos.tar.gz"
+          
+          mv windows/Rose.exe "Rose-${VERSION}-windows.exe"
+          mv windows/*.zip "Rose-${VERSION}-windows.zip"
+          
+          mv wasm/Rose-wasm.tar.gz "Rose-${VERSION}-wasm.tar.gz"
+          
+          mkdir -p final
+          find . -maxdepth 2 -type f -name "Rose-*" -exec mv {} final/ \;
 
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
-          files: |
-            Rose-*
+          files: artifacts/final/*
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
