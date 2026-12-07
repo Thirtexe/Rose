@@ -28,7 +28,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: rose-windows
-          path: target/release/rose.exe
+          path: target/release/Rose.exe
 
   # ۲. بیلد برای لینوکس (فایل خام، deb، rpm، AppImage)
   build-linux:
@@ -100,8 +100,8 @@ jobs:
       - name: Rename files
         run: |
           VERSION=${{ github.ref_name }}
-          mv rose.exe "Rose-${VERSION}-win.exe"
-          mv rose "Rose-${VERSION}-linux"
+          mv Rose.exe "Rose-${VERSION}-win.exe"
+          mv Rose "Rose-${VERSION}-linux"
           for f in *.deb; do mv "$f" "Rose-${VERSION}-linux.deb"; done
           for f in *.rpm; do mv "$f" "Rose-${VERSION}-linux.rpm"; done
           for f in *.AppImage; do mv "$f" "Rose-${VERSION}-linux.AppImage"; done
