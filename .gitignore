@@ -1,4 +1,6 @@
 /target/
+wasm/target/
+wasm/pkg/
 .vscode/
 .idea/
 *.swp
