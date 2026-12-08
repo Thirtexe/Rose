@@ -80,7 +80,7 @@ The binary is created in `target/release/` and is named after the package in `Ca
 ## Usage
 
 ```bash
-rose <FILE> [--json]
+Rose <FILE> [--json]
 ```
 
 | Argument | Description |
