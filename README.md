@@ -502,6 +502,10 @@ The engine is a line-by-line interpreter built on regular expressions.
 - GitHub / Telegram: [@Thirtexe](https://github.com/Thirtexe)
 - Email: Thirtexe@gmail.com
 
+## AI Usage
+
+The Rose engine, written in Rust, was developed entirely by me. The website, benchmarks, and this README were created with the assistance of AI.
+
 ## License
 
 See the `LICENSE` file.
