@@ -6,8 +6,42 @@ authors = ["Th!rtexe <Thirtexe@gmail.com>"]
 description = "A blazing-fast, line-by-line logic-gates interpreter and engine written in Rust. Features custom gates, variables, and JSON output."
 license = "MIT"
 
+[[bin]]
+name = "Rose"
+path = "src/main.rs"
+
 [dependencies]
+regex = "1"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 clap = { version = "4.5", features = ["derive"] }
-regex = "1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[package.metadata.deb]
+maintainer = "Th!rtexe <Thirtexe@gmail.com>"
+copyright = "2026, Th!rtexe"
+license-file = ["LICENSE", "4"]
+extended-description = "A fast logic gate engine written in Rust."
+depends = "$auto"
+section = "utility"
+priority = "optional"
+assets = [
+    ["target/release/Rose", "usr/bin/Rose", "755"],
+    ["README.md", "usr/share/doc/Rose/README", "644"],
+]
+
+[package.metadata.generate-rpm]
+assets = [
+    { source = "target/release/Rose", dest = "/usr/bin/Rose", mode = "755" },
+    { source = "README.md", dest = "/usr/share/doc/Rose/README", mode = "644" },
+]
+
+[package.metadata.appimage]
+name = "Rose"
+icon = "icon.png"
