@@ -1,4 +1,5 @@
-# Rose <img width="27" height="27" alt="rose-logo-square" src="https://github.com/user-attachments/assets/78a78123-dc81-4182-8070-929d1b7973b9" />
+# Rose <img width="35" height="35" alt="1000081982" src="https://github.com/user-attachments/assets/da930919-8d73-4601-b6c8-e3d0d4e85c9a" />
+
 
 **Rose** is a programming language for working with logic gates, and this repository contains its engine: a fast, line-by-line interpreter written in Rust.
 
