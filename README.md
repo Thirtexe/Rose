@@ -500,9 +500,9 @@ The engine is a line-by-line interpreter built on regular expressions.
 
 [![Th!rtexe](https://raw.githubusercontent.com/Thirtexe/Rose/main/.github/badges/name.svg)](https://github.com/Thirtexe)
 [![GitHub: @Thirtexe](https://raw.githubusercontent.com/Thirtexe/Rose/main/.github/badges/github.svg)](https://github.com/Thirtexe)
+[![Instagram: Rose media](https://raw.githubusercontent.com/Thirtexe/Rose/main/.github/badges/instagram.svg)](https://instagram.com/rose.langm)
 [![Help Center on Telegram](https://raw.githubusercontent.com/Thirtexe/Rose/main/.github/badges/help-center.svg)](https://t.me/Rose_helpcenter_bot)
 [![Email: Thirtexe@gmail.com](https://raw.githubusercontent.com/Thirtexe/Rose/main/.github/badges/email.svg)](mailto:Thirtexe@gmail.com)
-[![Instagram: Rose media](https://raw.githubusercontent.com/Thirtexe/Rose/main/.github/badges/instagram.svg)](https://instagram.com/rose.langm)
 
 ## AI Usage
 
