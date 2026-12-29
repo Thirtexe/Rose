@@ -514,6 +514,6 @@ See the `LICENSE` file.
 
 ## Contact Us
 
-- **Help Center (Telegram bot):** [@Rose_helpcenter_bot](https://t.me/Rose_helpcenter_bot)
-- **Email:** [Thirtexe@gmail.com](mailto:Thirtexe@gmail.com)
-- **Instagram:** [Rose media (@rose.langm)](https://instagram.com/rose.langm)
+[![Help Center on Telegram](https://img.shields.io/badge/Help%20Center-@Rose__helpcenter__bot-26A5E4?logo=telegram&logoColor=white&style=flat-square&labelColor=1f2328)](https://t.me/Rose_helpcenter_bot)
+[![Email](https://img.shields.io/badge/Email-Thirtexe@gmail.com-EA4335?logo=gmail&logoColor=white&style=flat-square&labelColor=1f2328)](mailto:Thirtexe@gmail.com)
+[![Instagram](https://img.shields.io/badge/Instagram-Rose%20media-E4405F?logo=instagram&logoColor=white&style=flat-square&labelColor=1f2328)](https://instagram.com/rose.langm)
