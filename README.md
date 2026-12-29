@@ -44,7 +44,6 @@ output:
 - [Performance](#performance)
 - [How it works](#how-it-works)
 - [Author](#author)
-- [Contact Us](#contact-us)
 - [License](#license)
 
 ## What's new in v0.1.1
@@ -501,8 +500,12 @@ The engine is a line-by-line interpreter built on regular expressions.
 
 **Th!rtexe**
 
-- GitHub / Telegram: [@Thirtexe](https://github.com/Thirtexe)
+- GitHub: [@Thirtexe](https://github.com/Thirtexe)
 - Email: Thirtexe@gmail.com
+
+[![Help Center on Telegram](https://img.shields.io/badge/Help%20Center-@Rose__helpcenter__bot-26A5E4?logo=telegram&logoColor=white&style=flat-square&labelColor=1f2328)](https://t.me/Rose_helpcenter_bot)
+[![Email](https://img.shields.io/badge/Email-Thirtexe@gmail.com-EA4335?logo=gmail&logoColor=white&style=flat-square&labelColor=1f2328)](mailto:Thirtexe@gmail.com)
+[![Instagram](https://img.shields.io/badge/Instagram-Rose%20media-E4405F?logo=instagram&logoColor=white&style=flat-square&labelColor=1f2328)](https://instagram.com/rose.langm)
 
 ## AI Usage
 
@@ -511,9 +514,3 @@ The Rose engine, written in Rust, was developed entirely by me. The website, ben
 ## License
 
 See the `LICENSE` file.
-
-## Contact Us
-
-[![Help Center on Telegram](https://img.shields.io/badge/Help%20Center-@Rose__helpcenter__bot-26A5E4?logo=telegram&logoColor=white&style=flat-square&labelColor=1f2328)](https://t.me/Rose_helpcenter_bot)
-[![Email](https://img.shields.io/badge/Email-Thirtexe@gmail.com-EA4335?logo=gmail&logoColor=white&style=flat-square&labelColor=1f2328)](mailto:Thirtexe@gmail.com)
-[![Instagram](https://img.shields.io/badge/Instagram-Rose%20media-E4405F?logo=instagram&logoColor=white&style=flat-square&labelColor=1f2328)](https://instagram.com/rose.langm)
