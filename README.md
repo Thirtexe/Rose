@@ -44,6 +44,7 @@ output:
 - [Performance](#performance)
 - [How it works](#how-it-works)
 - [Author](#author)
+- [Contact Us](#contact-us)
 - [License](#license)
 
 ## What's new in v0.1.1
@@ -510,3 +511,9 @@ The Rose engine, written in Rust, was developed entirely by me. The website, ben
 ## License
 
 See the `LICENSE` file.
+
+## Contact Us
+
+- **Help Center (Telegram bot):** [@Rose_helpcenter_bot](https://t.me/Rose_helpcenter_bot)
+- **Email:** [Thirtexe@gmail.com](mailto:Thirtexe@gmail.com)
+- **Instagram:** [Rose media (@rose.langm)](https://instagram.com/rose.langm)
