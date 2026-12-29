@@ -498,12 +498,11 @@ The engine is a line-by-line interpreter built on regular expressions.
 
 ## Author
 
-**Th!rtexe**
-
-[![GitHub](https://img.shields.io/badge/GitHub-@Thirtexe-24292f?logo=github&logoColor=white&style=flat-square&labelColor=1f2328)](https://github.com/Thirtexe)
-[![Help Center on Telegram](https://img.shields.io/badge/Help%20Center-@Rose__helpcenter__bot-26A5E4?logo=telegram&logoColor=white&style=flat-square&labelColor=1f2328)](https://t.me/Rose_helpcenter_bot)
-[![Email](https://img.shields.io/badge/Email-Thirtexe@gmail.com-EA4335?logo=gmail&logoColor=white&style=flat-square&labelColor=1f2328)](mailto:Thirtexe@gmail.com)
-[![Instagram](https://img.shields.io/badge/Instagram-Rose%20media-E4405F?logo=instagram&logoColor=white&style=flat-square&labelColor=1f2328)](https://instagram.com/rose.langm)
+[![Th!rtexe](https://raw.githubusercontent.com/Thirtexe/Rose/main/.github/badges/name.svg)](https://github.com/Thirtexe)
+[![GitHub: @Thirtexe](https://raw.githubusercontent.com/Thirtexe/Rose/main/.github/badges/github.svg)](https://github.com/Thirtexe)
+[![Help Center on Telegram](https://raw.githubusercontent.com/Thirtexe/Rose/main/.github/badges/help-center.svg)](https://t.me/Rose_helpcenter_bot)
+[![Email: Thirtexe@gmail.com](https://raw.githubusercontent.com/Thirtexe/Rose/main/.github/badges/email.svg)](mailto:Thirtexe@gmail.com)
+[![Instagram: Rose media](https://raw.githubusercontent.com/Thirtexe/Rose/main/.github/badges/instagram.svg)](https://instagram.com/rose.langm)
 
 ## AI Usage
 
